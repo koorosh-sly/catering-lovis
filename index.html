@@ -34,43 +34,58 @@
             padding-bottom: 90px;
         }
 
-        /* هدر شیک برند */
+        /* هدر برند - لوگو و عنوان‌ها داخل جریان عادی صفحه (با اسکرول بالا می‌روند) */
         header {
             background: linear-gradient(135deg, #1f1f1f, #2d2d2d);
             color: white;
             text-align: center;
-            padding: 30px 15px 25px;
+            padding: 25px 15px 22px;
             border-bottom-left-radius: 25px;
             border-bottom-right-radius: 25px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         }
 
+        /* لوگو بالای نوشته‌ها، گرد و شیک */
+        .brand-logo {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            background: #ffffff;
+            border-radius: 50%;
+            padding: 4px;
+            margin: 0 auto 12px;
+            display: block;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+            border: 2px solid var(--secondary);
+        }
+
         .brand-badge {
             display: inline-block;
-            background: rgba(255, 152, 0, 0.2);
+            background: rgba(255, 152, 0, 0.18);
             color: var(--secondary);
             font-size: 0.8rem;
             font-weight: 700;
-            padding: 4px 12px;
+            padding: 3px 12px;
             border-radius: 20px;
-            margin-bottom: 8px;
-            border: 1px solid rgba(255, 152, 0, 0.4);
+            margin-bottom: 6px;
+            border: 1px solid rgba(255, 152, 0, 0.35);
             letter-spacing: 1px;
         }
 
         header h1 {
-            font-size: 1.8rem;
+            font-size: 1.75rem;
             font-weight: 800;
             margin-bottom: 4px;
             color: #ffffff;
         }
 
         header p {
-            font-size: 0.9rem;
-            color: #cccccc;
+            font-size: 0.95rem;
+            color: #f1f1f1;
+            font-weight: 600;
         }
 
-        /* تب‌های دسته‌بندی شناور */
+        /* تب‌های دسته‌بندی شناور و چسبان */
         .category-nav {
             position: sticky;
             top: 0;
@@ -105,7 +120,7 @@
             color: white;
         }
 
-        /* ظرف اصلی */
+        /* ظرف اصلی محتوا */
         .container {
             max-width: 600px;
             margin: 0 auto;
@@ -260,12 +275,14 @@
 <body>
 
     <header>
+        <!-- لوگوی بالای عنوان کترینگ -->
+        <img src="logo.png" alt="لوگو کترینگ لاویز" class="brand-logo" onerror="this.style.display='none'">
         <div class="brand-badge">CATERING LOVIS</div>
         <h1>کترینگ لاویز</h1>
-        <p>طعم اصیل غذای باکیفیت ایرانی</p>
+        <p>طعم غذای خانگی</p>
     </header>
 
-    <!-- نوار دسته‌بندی سریع -->
+    <!-- نوار دسته‌بندی سریع (وقتی اسکرول می‌کنی بالا می‌چسبه تا دسترسی به منو راحت باشه) -->
     <nav class="category-nav">
         <a href="#vip" class="cat-btn">پیشنهاد ویژه (VIP)</a>
         <a href="#chelo" class="cat-btn">غذای اصیل ایرانی</a>
@@ -373,7 +390,7 @@
 
         <div class="food-card">
             <div class="food-header">
-                <span class="file-name food-name">نوشابه خانواده ۱.۵ لیتری</span>
+                <span class="food-name">نوشابه خانواده ۱.۵ لیتری</span>
             </div>
             <div class="food-desc">کوکاکولا / پپسی / فانتا خنک</div>
             <div class="food-footer">
