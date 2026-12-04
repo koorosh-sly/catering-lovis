@@ -10,14 +10,15 @@
     
     <style>
         :root {
-            --primary: #d32f2f;
-            --primary-dark: #b71c1c;
-            --secondary: #ff9800;
-            --bg-color: #f8f9fa;
+            --primary: #c62828;
+            --primary-dark: #8e0000;
+            --secondary: #f59e0b;
+            --accent-gold: #fde047;
+            --bg-color: #fdfbf7;
             --card-bg: #ffffff;
             --text-main: #212529;
             --text-muted: #6c757d;
-            --border-color: #eeeeee;
+            --border-color: #f1ebd8;
         }
 
         * {
@@ -34,68 +35,91 @@
             padding-bottom: 90px;
         }
 
-        /* هدر برند - همراه با اسکرول بالا می‌رود */
+        /* هدر برند با رنگ گرم، اشرافی و اشتهاآور */
         header {
-            background: linear-gradient(135deg, #181818, #2b2b2b);
+            background: linear-gradient(145deg, #700913 0%, #9b1422 60%, #ba1e2e 100%);
             color: white;
             text-align: center;
-            padding: 24px 15px 22px;
-            border-bottom-left-radius: 25px;
-            border-bottom-right-radius: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+            padding: 28px 16px 24px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 8px 24px rgba(112, 9, 19, 0.28);
+            position: relative;
+            overflow: hidden;
         }
 
-        /* لوگوی گرد سرآشپز */
+        /* بافت نوری ملایم بالای هدر */
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 320px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(255, 193, 7, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+            pointer-events: none;
+        }
+
+        /* لوگوی گرد سرآشپز - بزرگ‌تر، تمیز و بدون تغییر نسبت */
         .brand-logo {
-            width: 82px;
-            height: 82px;
+            width: 110px;
+            height: 110px;
+            aspect-ratio: 1 / 1;
             object-fit: cover;
             background: #ffffff;
             border-radius: 50%;
             padding: 4px;
-            margin: 0 auto 10px;
+            margin: 0 auto 12px;
             display: block;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-            border: 2px solid var(--secondary);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            border: 3px solid #facc15;
+            transition: transform 0.25s ease;
         }
 
-        /* عنوان کالیگرافی تابلوی کترینگ لاویز */
+        .brand-logo:hover {
+            transform: scale(1.03);
+        }
+
+        /* عنوان کالیگرافی تابلوی کترینگ لاویز با افکت طلایی درخشان */
         .brand-title-img {
-            max-width: 250px;
-            width: 78%;
+            max-width: 270px;
+            width: 82%;
             height: auto;
-            margin: 6px auto 6px;
+            margin: 8px auto 6px;
             display: block;
-            /* تبدیل رنگ به سفید درخشان روی تم تیره */
-            filter: invert(1) brightness(1.2) drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.45));
         }
 
         /* عنوان رزرو متنی در صورت عدم لود تصویر */
         .fallback-title {
-            font-size: 1.7rem;
+            font-size: 1.85rem;
             font-weight: 800;
             margin-bottom: 4px;
-            color: #ffffff;
+            color: #fff9db;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
             display: none;
         }
 
         header p {
-            font-size: 0.95rem;
-            color: #ffb74d;
+            font-size: 0.98rem;
+            color: #fef08a;
             font-weight: 700;
             letter-spacing: 0.5px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
         }
 
         /* تب‌های دسته‌بندی چسبان (Sticky) */
         .category-nav {
             position: sticky;
             top: 0;
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
             display: flex;
             gap: 10px;
             overflow-x: auto;
             padding: 12px 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
             z-index: 100;
             scrollbar-width: none;
         }
@@ -106,19 +130,22 @@
 
         .cat-btn {
             white-space: nowrap;
-            background: #f1f3f5;
+            background: #f8f6f0;
             color: #495057;
             text-decoration: none;
-            padding: 8px 16px;
+            padding: 9px 18px;
             border-radius: 20px;
             font-size: 0.85rem;
-            font-weight: 600;
+            font-weight: 700;
+            border: 1px solid #ebdcc5;
             transition: all 0.2s ease;
         }
 
         .cat-btn.active, .cat-btn:hover {
             background: var(--primary);
             color: white;
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px rgba(198, 40, 40, 0.25);
         }
 
         /* ظرف اصلی محتوا */
@@ -131,22 +158,22 @@
         .section-title {
             font-size: 1.15rem;
             font-weight: 800;
-            margin: 25px 0 12px;
-            color: #212529;
+            margin: 25px 0 14px;
+            color: #1e1e1e;
             display: flex;
             align-items: center;
             gap: 8px;
-            border-right: 4px solid var(--primary);
-            padding-right: 10px;
+            border-right: 5px solid var(--primary);
+            padding-right: 12px;
         }
 
         /* کارت غذا */
         .food-card {
             background: var(--card-bg);
-            border-radius: 14px;
-            padding: 14px 16px;
+            border-radius: 16px;
+            padding: 15px 18px;
             margin-bottom: 12px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.03);
             border: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
@@ -167,17 +194,18 @@
         }
 
         .badge-vip {
-            background: #fff3e0;
-            color: #e65100;
-            font-size: 0.7rem;
-            font-weight: 700;
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #fed7aa;
+            font-size: 0.72rem;
+            font-weight: 800;
             padding: 2px 8px;
             border-radius: 10px;
             white-space: nowrap;
         }
 
         .food-desc {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
             line-height: 1.5;
         }
@@ -187,13 +215,13 @@
             justify-content: space-between;
             align-items: center;
             margin-top: 4px;
-            padding-top: 8px;
-            border-top: 1px dashed #f1f1f1;
+            padding-top: 10px;
+            border-top: 1px dashed #eedfc8;
         }
 
         .food-price {
             font-weight: 800;
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             color: var(--primary);
         }
 
@@ -207,25 +235,26 @@
         /* بخش اطلاعات و تماس */
         .info-card {
             background: #ffffff;
-            border-radius: 16px;
-            padding: 20px;
+            border-radius: 18px;
+            padding: 22px;
             margin-top: 30px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.05);
             border: 1px solid var(--border-color);
             text-align: center;
         }
 
         .info-card h3 {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             margin-bottom: 10px;
             color: #1a1a1a;
+            font-weight: 800;
         }
 
         .info-card p {
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             color: #555;
             line-height: 1.6;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
         }
 
         .btn-call {
@@ -233,12 +262,12 @@
             background: #2e7d32;
             color: white;
             text-decoration: none;
-            padding: 12px;
-            border-radius: 12px;
+            padding: 13px;
+            border-radius: 14px;
             font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+            font-size: 1.02rem;
+            margin-bottom: 16px;
+            box-shadow: 0 5px 14px rgba(46, 125, 50, 0.32);
         }
 
         .map-buttons {
@@ -248,19 +277,19 @@
         }
 
         .map-btn {
-            background: #f1f3f5;
+            background: #f8fafc;
             color: #333;
             text-decoration: none;
             padding: 10px 5px;
             border-radius: 10px;
             font-size: 0.75rem;
             font-weight: 600;
-            border: 1px solid #dee2e6;
+            border: 1px solid #e2e8f0;
             transition: 0.2s;
         }
 
         .map-btn:hover {
-            background: #e9ecef;
+            background: #e2e8f0;
         }
 
         footer {
@@ -275,15 +304,15 @@
 <body>
 
     <header>
-        <!-- لوگوی سرآشپز -->
+        <!-- لوگوی سرآشپز با ابعاد بزرگ‌تر و متناسب -->
         <img src="logo.png" alt="لوگو کترینگ لاویز" class="brand-logo" onerror="this.style.display='none'">
         
         <!-- نوشته کالیگرافی تابلوی کترینگ لاویز -->
         <img src="title.png" alt="کترینگ لاویز" class="brand-title-img" onerror="this.style.display='none'; document.getElementById('alt-title').style.display='block';">
         <h1 id="alt-title" class="fallback-title">کترینگ لاویز</h1>
 
-        <!-- شعار رسمی -->
-        <p>طعم غذای خانگی</p>
+        <!-- شعار رسمی با فونت و رنگ جذاب -->
+        <p>✨ طعم غذای خانگی ✨</p>
     </header>
 
     <!-- نوار دسته‌بندی چسبان -->
@@ -409,7 +438,7 @@
         <div id="contact" class="info-card">
             <h3>📍 آدرس و تماس با کترینگ لاویز</h3>
             <p>هشتگرد / خیابان راه آهن / خیابان شریعتی / نبش کوچه عمار</p>
-            <a href="tel:02644226946" class="btn-call">📞 تماس و ثبت سفارش (026-44226946)</a>
+            <a href="tel:02644226946" class="btn-call">📞 تماس و ثبت سفارش (09334764515-44226946)</a>
             <div class="map-buttons">
                 <a href="https://maps.app.goo.gl/rd8rBw8pVUYrVvde8" target="_blank" class="map-btn">🗺️ گوگل مپ</a>
                 <a href="https://nshn.ir/59_bvzn1NxZEm3" target="_blank" class="map-btn">🔴 نشان</a>
